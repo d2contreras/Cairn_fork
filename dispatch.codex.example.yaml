@@ -1,0 +1,28 @@
+# Run only on a disposable host. Cairn runs Codex without sandboxing or approvals.
+# Install and sign in to the Codex CLI on the dispatcher host first.
+server: "http://127.0.0.1:8000"
+runtime:
+  execution: local
+  worker_healthcheck: disabled
+  max_workers: 1
+  max_running_projects: 1
+  max_project_workers: 1
+  interval: 3
+  healthcheck_timeout: 15
+  prompt_group: "default"
+
+tasks:
+  bootstrap:
+    timeout: 120
+    conclude_timeout: 30
+  reason:
+    timeout: 45
+  explore:
+    timeout: 600
+    conclude_timeout: 120
+workers:
+  - name: local-codex
+    type: codex
+    task_types: [bootstrap, reason, explore]
+    max_running: 1
+    priority: 0
